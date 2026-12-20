@@ -1,0 +1,264 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "name": "Kullu",
+      "lat": 31.957,
+      "lon": 77.109
+    },
+    {
+      "id": 1,
+      "name": "Bhuntar",
+      "lat": 31.877,
+      "lon": 77.15
+    },
+    {
+      "id": 2,
+      "name": "Raison",
+      "lat": 32.03,
+      "lon": 77.115
+    },
+    {
+      "id": 3,
+      "name": "Katrain",
+      "lat": 32.1,
+      "lon": 77.13
+    },
+    {
+      "id": 4,
+      "name": "Naggar",
+      "lat": 32.115,
+      "lon": 77.17
+    },
+    {
+      "id": 5,
+      "name": "Patlikuhl",
+      "lat": 32.15,
+      "lon": 77.155
+    },
+    {
+      "id": 6,
+      "name": "Manali",
+      "lat": 32.243,
+      "lon": 77.189
+    },
+    {
+      "id": 7,
+      "name": "Burua",
+      "lat": 32.205,
+      "lon": 77.175
+    },
+    {
+      "id": 8,
+      "name": "Palchan",
+      "lat": 32.275,
+      "lon": 77.185
+    },
+    {
+      "id": 9,
+      "name": "Kothi",
+      "lat": 32.32,
+      "lon": 77.17
+    },
+    {
+      "id": 10,
+      "name": "Solang",
+      "lat": 32.315,
+      "lon": 77.155
+    },
+    {
+      "id": 11,
+      "name": "Jari",
+      "lat": 31.985,
+      "lon": 77.31
+    },
+    {
+      "id": 12,
+      "name": "Kasol",
+      "lat": 32.01,
+      "lon": 77.315
+    },
+    {
+      "id": 13,
+      "name": "Manikaran",
+      "lat": 32.025,
+      "lon": 77.35
+    },
+    {
+      "id": 14,
+      "name": "Banjar",
+      "lat": 31.64,
+      "lon": 77.34
+    },
+    {
+      "id": 15,
+      "name": "Aut",
+      "lat": 31.7,
+      "lon": 77.2
+    },
+    {
+      "id": 16,
+      "name": "Sainj",
+      "lat": 31.78,
+      "lon": 77.31
+    },
+    {
+      "id": 17,
+      "name": "Largi",
+      "lat": 31.76,
+      "lon": 77.215
+    },
+    {
+      "id": 18,
+      "name": "Sethan",
+      "lat": 32.285,
+      "lon": 77.21
+    },
+    {
+      "id": 19,
+      "name": "Vashisht",
+      "lat": 32.265,
+      "lon": 77.185
+    }
+  ],
+  "edges": [
+    {
+      "a": 1,
+      "b": 0,
+      "minutes": 28,
+      "blocked": false
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "minutes": 24,
+      "blocked": false
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "minutes": 23,
+      "blocked": false
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "minutes": 17,
+      "blocked": false
+    },
+    {
+      "a": 5,
+      "b": 7,
+      "minutes": 19,
+      "blocked": false
+    },
+    {
+      "a": 7,
+      "b": 6,
+      "minutes": 13,
+      "blocked": false
+    },
+    {
+      "a": 6,
+      "b": 8,
+      "minutes": 10,
+      "blocked": false
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "minutes": 15,
+      "blocked": false
+    },
+    {
+      "a": 8,
+      "b": 10,
+      "minutes": 15,
+      "blocked": false
+    },
+    {
+      "a": 8,
+      "b": 18,
+      "minutes": 8,
+      "blocked": false
+    },
+    {
+      "a": 6,
+      "b": 19,
+      "minutes": 7,
+      "blocked": false
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "minutes": 12,
+      "blocked": false
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "minutes": 12,
+      "blocked": false
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "minutes": 31,
+      "blocked": false
+    },
+    {
+      "a": 1,
+      "b": 11,
+      "minutes": 56,
+      "blocked": false
+    },
+    {
+      "a": 11,
+      "b": 12,
+      "minutes": 8,
+      "blocked": false
+    },
+    {
+      "a": 12,
+      "b": 13,
+      "minutes": 11,
+      "blocked": false
+    },
+    {
+      "a": 0,
+      "b": 11,
+      "minutes": 56,
+      "blocked": false
+    },
+    {
+      "a": 1,
+      "b": 15,
+      "minutes": 59,
+      "blocked": false
+    },
+    {
+      "a": 15,
+      "b": 17,
+      "minutes": 20,
+      "blocked": false
+    },
+    {
+      "a": 15,
+      "b": 14,
+      "minutes": 43,
+      "blocked": false
+    },
+    {
+      "a": 1,
+      "b": 16,
+      "minutes": 54,
+      "blocked": false
+    },
+    {
+      "a": 16,
+      "b": 14,
+      "minutes": 46,
+      "blocked": false
+    }
+  ]
+}

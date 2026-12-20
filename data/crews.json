@@ -1,0 +1,92 @@
+[
+  {
+    "id": "C01",
+    "skill": "lineman",
+    "node": 0,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C02",
+    "skill": "lineman",
+    "node": 0,
+    "shift_minutes_left": 420
+  },
+  {
+    "id": "C03",
+    "skill": "lineman",
+    "node": 1,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C04",
+    "skill": "lineman",
+    "node": 2,
+    "shift_minutes_left": 360
+  },
+  {
+    "id": "C05",
+    "skill": "lineman",
+    "node": 3,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C06",
+    "skill": "lineman",
+    "node": 4,
+    "shift_minutes_left": 420
+  },
+  {
+    "id": "C07",
+    "skill": "lineman",
+    "node": 6,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C08",
+    "skill": "lineman",
+    "node": 6,
+    "shift_minutes_left": 300
+  },
+  {
+    "id": "C09",
+    "skill": "lineman",
+    "node": 8,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C10",
+    "skill": "lineman",
+    "node": 11,
+    "shift_minutes_left": 420
+  },
+  {
+    "id": "C11",
+    "skill": "lineman",
+    "node": 15,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C12",
+    "skill": "lineman",
+    "node": 16,
+    "shift_minutes_left": 360
+  },
+  {
+    "id": "C13",
+    "skill": "substation",
+    "node": 0,
+    "shift_minutes_left": 480
+  },
+  {
+    "id": "C14",
+    "skill": "substation",
+    "node": 6,
+    "shift_minutes_left": 420
+  },
+  {
+    "id": "C15",
+    "skill": "substation",
+    "node": 14,
+    "shift_minutes_left": 480
+  }
+]
