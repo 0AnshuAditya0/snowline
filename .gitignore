@@ -6,3 +6,5 @@ plans/
 .pytest_cache/
 .DS_Store
 .aws-sam/
+
+.aws-sam/
