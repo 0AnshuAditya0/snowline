@@ -9,6 +9,7 @@ from typing import Annotated, Literal, Union
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from mangum import Mangum
 from pydantic import BaseModel, Field
 
@@ -144,5 +145,7 @@ def get_plan(sid: str, v: int):
         raise HTTPException(404, "unknown version")
     return store.load(v)
 
-
+WEB = Path(__file__).resolve().parent.parent / "web"
+if WEB.is_dir():
+    app.mount("/", StaticFiles(directory=WEB, html=True), name="web")
 handler = Mangum(app)  # AWS Lambda entrypoint (Step 9)

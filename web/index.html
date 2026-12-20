@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowline</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 390px;
+         font: 13px/1.4 system-ui, sans-serif; color: #e2e8f0; background: #0f172a; }
+  #map { height: 100vh; }
+  #panel { overflow-y: auto; padding: 14px; border-left: 1px solid #1e293b; }
+  h1 { margin: 0; font-size: 20px; } h1 span { color: #38bdf8; }
+  .sub { color: #94a3b8; margin-bottom: 10px; }
+  h3 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  button, select, input { font: inherit; color: #e2e8f0; background: #1e293b; border: 1px solid #334155;
+         border-radius: 6px; padding: 5px 9px; }
+  button { cursor: pointer; } button:hover:not(:disabled) { background: #334155; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.on { background: #0369a1; border-color: #38bdf8; }
+  button.v.cur { background: #0369a1; }
+  input { width: 58px; }
+  #status { min-height: 18px; color: #38bdf8; margin: 4px 0; } #status.err { color: #f87171; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stat { background: #1e293b; border-radius: 8px; padding: 8px; text-align: center; }
+  .stat b { display: block; font-size: 20px; } .stat small { color: #94a3b8; }
+  .stat.moved b { color: #f59e0b; } .stat.unc b { color: #f87171; }
+  table { width: 100%; border-collapse: collapse; } td, th { padding: 3px 4px; text-align: left; }
+  th { color: #94a3b8; font-weight: 500; } tr.acc td { color: #4ade80; } tr.ret td { color: #fbbf24; }
+  .mv { background: #1e293b; border-left: 3px solid #f59e0b; border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; }
+  .mv small { color: #94a3b8; display: block; }
+  .legend { color: #94a3b8; font-size: 11px; margin-top: 10px; }
+  .site { width: 22px; height: 22px; border-radius: 4px; color: #fff; font: 700 12px/18px system-ui;
+          text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px #0008; }
+  .site.cov { background: #16a34a; } .site.unc { background: #dc2626; }
+  .site.new { outline: 3px solid #facc15; }
+  .crew { width: 22px; height: 22px; border-radius: 50%; background: #2563eb; color: #fff;
+          font: 700 10px/18px system-ui; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px #0008; }
+  .crew.sub { background: #7c3aed; } .crew.moved { background: #f59e0b; box-shadow: 0 0 0 3px #f59e0b66; }
+  .nl { background: none; border: none; box-shadow: none; color: #334155; font-size: 10px; font-weight: 600; padding: 0; }
+  .nl:before { display: none; }
+  .map-hint { cursor: crosshair; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1><span>Snowline</span></h1>
+  <div class="sub">Winter grid crew re-dispatch. Re-plans the least.</div>
+
+  <div class="row">
+    <button id="bNew">New district</button>
+    <button id="bStorm">Run storm</button>
+  </div>
+  <h3>Inject an event</h3>
+  <div class="row">
+    <select id="pri"><option value="3">p3 medical</option><option value="2" selected>p2 residential</option><option value="1">p1 commercial</option></select>
+    <select id="skill"><option>lineman</option><option>substation</option></select>
+    <input id="mins" type="number" value="60" min="15" max="240" title="service minutes">
+  </div>
+  <div class="row">
+    <button id="bOutage">Drop outage (click a node)</button>
+    <button id="bBlock">Block road (click a road)</button>
+  </div>
+  <div id="status"></div>
+
+  <h3>Current plan</h3>
+  <div id="evt" class="sub"></div>
+  <div class="stats">
+    <div class="stat"><b id="sV">-</b><small>version</small></div>
+    <div class="stat"><b id="sMs">-</b><small>solve ms</small></div>
+    <div class="stat moved"><b id="sMv">-</b><small>moved</small></div>
+    <div class="stat unc"><b id="sUn">-</b><small>uncovered</small></div>
+  </div>
+
+  <h3>Ladder</h3>
+  <table id="ladder"></table>
+  <h3>Who moved, and why</h3>
+  <div id="diff"></div>
+  <h3>History (click to inspect)</h3>
+  <div id="hist" class="row"></div>
+  <div class="legend">Crews: blue lineman, purple substation, amber = moved this version.
+    Sites: number = priority, green covered, red uncovered, yellow ring = newest outage.
+    Red dashed roads are snow-blocked. Synthetic data.</div>
+</div>
+
+<script>
+const API = new URLSearchParams(location.search).get("api") || location.origin;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ek = (a, b) => a < b ? a + "-" + b : b + "-" + a;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const STORM = [
+  {type:"new_outage", site:{id:"S13", node:12, priority:3, skill:"lineman", service_minutes:60}},
+  {type:"road_blocked", edge:[1,11]},
+  {type:"new_outage", site:{id:"S14", node:12, priority:3, skill:"substation", service_minutes:90}},
+  {type:"new_outage", site:{id:"S15", node:4, priority:2, skill:"lineman", service_minutes:75}},
+  {type:"road_blocked", edge:[5,7]},
+  {type:"new_outage", site:{id:"S16", node:10, priority:3, skill:"lineman", service_minutes:60}},
+  {type:"new_outage", site:{id:"S17", node:14, priority:2, skill:"lineman", service_minutes:60}},
+  {type:"new_outage", site:{id:"S18", node:18, priority:1, skill:"lineman", service_minutes:45}},
+  {type:"road_blocked", edge:[8,9]},
+  {type:"new_outage", site:{id:"S19", node:13, priority:3, skill:"lineman", service_minutes:60}},
+];
+
+let roads, nodeById = {}, sid = null, current = null, mode = null, busy = false, siteCounter = 200;
+const map = L.map("map");
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {maxZoom: 18, attribution: "© OpenStreetMap"}).addTo(map);
+const gEdges = L.layerGroup().addTo(map), gLines = L.layerGroup().addTo(map),
+      gNodes = L.layerGroup().addTo(map), gItems = L.layerGroup().addTo(map);
+
+async function api(path, opts) {
+  const r = await fetch(API + path, opts);
+  if (!r.ok) {
+    let d = ""; try { d = (await r.json()).detail; } catch {}
+    throw new Error(r.status + " " + (typeof d === "string" ? d : JSON.stringify(d)));
+  }
+  return r.json();
+}
+const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json"},
+                                         body: JSON.stringify(body)});
+const ll = n => [nodeById[n].lat, nodeById[n].lon];
+function status(msg, err) { const s = $("status"); s.textContent = msg || ""; s.className = err ? "err" : ""; }
+
+function eventText(ev) {
+  if (!ev || ev.type === "initial") return "Initial plan";
+  if (ev.type === "new_outage") {
+    const s = ev.site; return `New outage ${s.id}: p${s.priority} ${s.skill} at ${nodeById[s.node].name}`;
+  }
+  return `Road blocked: ${nodeById[ev.edge[0]].name} - ${nodeById[ev.edge[1]].name}`;
+}
+
+function setBusy(b) {
+  busy = b;
+  ["bNew", "bStorm", "bOutage", "bBlock"].forEach(i => $(i).disabled = b);
+}
+function setMode(m) {
+  mode = mode === m ? null : m;
+  $("bOutage").classList.toggle("on", mode === "outage");
+  $("bBlock").classList.toggle("on", mode === "block");
+  $("map").classList.toggle("map-hint", !!mode);
+  status(mode === "outage" ? "Click a node to drop an outage." :
+         mode === "block" ? "Click a road to block it." : "");
+}
+
+async function newSession() {
+  setBusy(true); setMode(null);
+  try {
+    const r = await post("/sessions", {heavy: 30});
+    sid = r.session; siteCounter = 200;
+    await show(r.plan); status("New district, plan v1 solved.");
+  } catch (e) { status(e.message, true); }
+  setBusy(false);
+}
+
+async function sendEvent(ev) {
+  const t0 = performance.now();
+  const rec = await post(`/sessions/${sid}/events`, ev);
+  const rt = Math.round(performance.now() - t0);
+  await show(rec);
+  const solve = rec.ladder_log.reduce((a, r) => a + r.solve_ms, 0);
+  status(`v${rec.version}: solved in ${solve} ms (round trip ${rt} ms), moved ${rec.metrics.moved_count}.`);
+  return rec;
+}
+
+async function userEvent(ev) {
+  if (busy || !sid) return;
+  setBusy(true);
+  try { await sendEvent(ev); } catch (e) { status(e.message, true); }
+  setBusy(false);
+}
+
+async function runStorm() {
+  await newSession(); if (!sid) return;
+  setBusy(true);
+  try {
+    for (const ev of STORM) { await sleep(1800); await sendEvent(ev); }
+    status("Storm finished. Click versions below to replay the history.");
+  } catch (e) { status(e.message, true); }
+  setBusy(false);
+}
+
+async function loadVersion(v) { await show(await api(`/sessions/${sid}/plans/${v}`)); }
+
+async function show(rec) {
+  current = rec; renderMap(rec); renderPanel(rec);
+  const plans = await api(`/sessions/${sid}/plans`);
+  $("hist").innerHTML = plans.map(p =>
+    `<button class="v ${p.version === rec.version ? "cur" : ""}" data-v="${p.version}">v${p.version}` +
+    `${p.moved_count != null ? " · " + p.moved_count + "mv" : ""}</button>`).join("");
+  $("hist").querySelectorAll("button").forEach(b => b.onclick = () => loadVersion(+b.dataset.v));
+}
+
+function renderMap(rec) {
+  [gEdges, gLines, gNodes, gItems].forEach(g => g.clearLayers());
+  const blocked = new Set(rec.state.blocked_edges.map(e => ek(e[0], e[1])));
+  roads.edges.forEach(e => {
+    const b = blocked.has(ek(e.a, e.b));
+    const line = L.polyline([ll(e.a), ll(e.b)], {color: b ? "#dc2626" : "#94a3b8",
+      weight: b ? 5 : 3, dashArray: b ? "6 6" : null, opacity: .9}).addTo(gEdges);
+    line.bindTooltip(`${nodeById[e.a].name} - ${nodeById[e.b].name}: ${e.minutes} min${b ? " (BLOCKED)" : ""}`);
+    line.on("click", () => { if (mode === "block") { setMode(null); userEvent({type: "road_blocked", edge: [e.a, e.b]}); } });
+  });
+  roads.nodes.forEach(n => {
+    const m = L.circleMarker(ll(n.id), {radius: 5, color: "#0f172a", weight: 1, fillColor: "#e2e8f0", fillOpacity: 1}).addTo(gNodes);
+    m.bindTooltip(n.name, {permanent: true, direction: "right", offset: [6, 0], className: "nl"});
+    m.on("click", () => {
+      if (mode === "outage") {
+        setMode(null);
+        userEvent({type: "new_outage", site: {id: "S" + (siteCounter++), node: n.id,
+          priority: +$("pri").value, skill: $("skill").value, service_minutes: +$("mins").value}});
+      }
+    });
+  });
+
+  const movedSet = new Set((rec.diff ? rec.diff.moved : []).map(m => m.crew));
+  const owner = {};
+  Object.entries(rec.assignments).forEach(([c, ss]) => ss.forEach(s => owner[s] = c));
+  const cmap = Object.fromEntries(rec.state.crews.map(c => [c.id, c]));
+  const smap = Object.fromEntries(rec.state.sites.map(s => [s.id, s]));
+
+  Object.entries(rec.assignments).forEach(([cid, ss]) => ss.forEach(sidd => {
+    const a = cmap[cid].node, b = smap[sidd].node;
+    if (a === b) return;
+    const mv = movedSet.has(cid);
+    L.polyline([ll(a), ll(b)], {color: mv ? "#f59e0b" : "#64748b", weight: mv ? 4 : 2,
+      dashArray: mv ? null : "3 5", opacity: mv ? .95 : .7}).addTo(gLines);
+  }));
+
+  const icon = (html, dx, dy) => L.divIcon({html, className: "", iconSize: [22, 22], iconAnchor: [11 - dx, 11 - dy]});
+  const spread = (list, f) => {
+    const byNode = {};
+    list.forEach(x => (byNode[x.node] = byNode[x.node] || []).push(x));
+    Object.values(byNode).forEach(g => g.forEach((x, i) => f(x, (i - (g.length - 1) / 2) * 25)));
+  };
+  const newId = rec.event && rec.event.site ? rec.event.site.id : null;
+  spread(rec.state.sites, (s, dx) => {
+    const unc = !owner[s.id];
+    L.marker(ll(s.node), {icon: icon(`<div class="site ${unc ? "unc" : "cov"} ${s.id === newId ? "new" : ""}">${s.priority}</div>`, dx, -17)})
+      .bindTooltip(`${s.id} p${s.priority} ${s.skill}, ${s.service_minutes} min: ${unc ? "UNCOVERED" : "crew " + owner[s.id]}`)
+      .addTo(gItems);
+  });
+  spread(rec.state.crews, (c, dx) => {
+    const mv = movedSet.has(c.id);
+    L.marker(ll(c.node), {icon: icon(`<div class="crew ${c.skill === "substation" ? "sub" : ""} ${mv ? "moved" : ""}">${c.id.slice(1)}</div>`, dx, 17)})
+      .bindTooltip(`${c.id} ${c.skill}, ${c.shift_minutes_left} min shift left<br>sites: ${rec.assignments[c.id].join(", ") || "none"}`)
+      .addTo(gItems);
+  });
+}
+
+function renderPanel(rec) {
+  $("evt").textContent = eventText(rec.event);
+  const solve = rec.ladder_log.length ? rec.ladder_log.reduce((a, r) => a + r.solve_ms, 0) : rec.metrics.solve_ms;
+  $("sV").textContent = "v" + rec.version;
+  $("sMs").textContent = solve;
+  $("sMv").textContent = rec.diff ? rec.diff.moved.length : "-";
+  $("sUn").textContent = rec.uncovered.length;
+
+  $("ladder").innerHTML = rec.ladder_log.length
+    ? "<tr><th></th><th>radius</th><th>freed</th><th>ms</th><th>verdict</th></tr>" +
+      rec.ladder_log.map(r => `<tr class="${r.accepted ? "acc" : "ret"}"><td>${r.accepted ? "✔" : "↻"}</td>` +
+        `<td>${r.radius_min == null ? "all" : r.radius_min + "m"}</td><td>${r.freed_crews}</td>` +
+        `<td>${r.solve_ms}</td><td>${esc(r.verdict)}</td></tr>`).join("")
+    : "<tr><td class='sub'>initial solve, no ladder</td></tr>";
+
+  const d = rec.diff;
+  let h = "";
+  if (!d) h = "<div class='sub'>Initial plan: nothing to compare.</div>";
+  else {
+    h += d.moved.map(m => `<div class="mv"><b>${m.crew}</b> ${esc(m.before.join(", ") || "idle")} → ${esc(m.after.join(", ") || "idle")}` +
+      m.reasons.map(r => `<small>${esc(r)}</small>`).join("") + "</div>").join("") ||
+      "<div class='sub'>Nobody moved.</div>";
+    h += `<div class="sub">${d.stayed.length} crews stayed put.</div>`;
+    if (d.newly_uncovered.length) h += `<div class="sub" style="color:#f87171">Newly uncovered: ${esc(d.newly_uncovered.join(", "))}</div>`;
+    if (d.newly_covered.length) h += `<div class="sub" style="color:#4ade80">Newly covered: ${esc(d.newly_covered.join(", "))}</div>`;
+  }
+  $("diff").innerHTML = h;
+}
+
+$("bNew").onclick = newSession;
+$("bStorm").onclick = runStorm;
+$("bOutage").onclick = () => { if (!busy) setMode("outage"); };
+$("bBlock").onclick = () => { if (!busy) setMode("block"); };
+
+(async function init() {
+  try {
+    roads = await api("/roads");
+    roads.nodes.forEach(n => nodeById[n.id] = n);
+    map.fitBounds(roads.nodes.map(n => [n.lat, n.lon]), {padding: [30, 30]});
+    await newSession();
+  } catch (e) { status("Cannot reach API: " + e.message, true); }
+})();
+</script>
+</body>
+</html>
