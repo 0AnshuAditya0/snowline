@@ -4,3 +4,4 @@ uvicorn
 mangum
 boto3
 pytest
+httpx
