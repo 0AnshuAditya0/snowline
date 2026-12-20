@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "n": 1,
+      "event": "+S13 p3 lin @Kasol",
+      "version": 2,
+      "snow_moved": 1,
+      "snow_ms": 20,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [],
+      "naive_moved": 6,
+      "naive_ms": 145,
+      "naive_uncovered": []
+    },
+    {
+      "n": 2,
+      "event": "BLOCK Bhuntar-Jari",
+      "version": 3,
+      "snow_moved": 0,
+      "snow_ms": 41,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [],
+      "naive_moved": 5,
+      "naive_ms": 146,
+      "naive_uncovered": []
+    },
+    {
+      "n": 3,
+      "event": "+S14 p3 sub @Kasol",
+      "version": 4,
+      "snow_moved": 2,
+      "snow_ms": 248,
+      "rungs": 4,
+      "radius": null,
+      "snow_uncovered": [
+        "S125"
+      ],
+      "naive_moved": 2,
+      "naive_ms": 159,
+      "naive_uncovered": [
+        "S125"
+      ]
+    },
+    {
+      "n": 4,
+      "event": "+S15 p2 lin @Naggar",
+      "version": 5,
+      "snow_moved": 1,
+      "snow_ms": 35,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [
+        "S125"
+      ],
+      "naive_moved": 7,
+      "naive_ms": 182,
+      "naive_uncovered": [
+        "S125"
+      ]
+    },
+    {
+      "n": 5,
+      "event": "BLOCK Patlikuhl-Burua",
+      "version": 6,
+      "snow_moved": 1,
+      "snow_ms": 207,
+      "rungs": 4,
+      "radius": null,
+      "snow_uncovered": [
+        "S02",
+        "S125"
+      ],
+      "naive_moved": 6,
+      "naive_ms": 73,
+      "naive_uncovered": [
+        "S02",
+        "S125"
+      ]
+    },
+    {
+      "n": 6,
+      "event": "+S16 p3 lin @Solang",
+      "version": 7,
+      "snow_moved": 1,
+      "snow_ms": 35,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [
+        "S02",
+        "S125"
+      ],
+      "naive_moved": 2,
+      "naive_ms": 59,
+      "naive_uncovered": [
+        "S02",
+        "S125"
+      ]
+    },
+    {
+      "n": 7,
+      "event": "+S17 p2 lin @Banjar",
+      "version": 8,
+      "snow_moved": 1,
+      "snow_ms": 99,
+      "rungs": 3,
+      "radius": 120,
+      "snow_uncovered": [
+        "S02",
+        "S125"
+      ],
+      "naive_moved": 6,
+      "naive_ms": 81,
+      "naive_uncovered": [
+        "S02",
+        "S125"
+      ]
+    },
+    {
+      "n": 8,
+      "event": "+S18 p1 lin @Sethan",
+      "version": 9,
+      "snow_moved": 1,
+      "snow_ms": 39,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [
+        "S02",
+        "S125"
+      ],
+      "naive_moved": 5,
+      "naive_ms": 61,
+      "naive_uncovered": [
+        "S02",
+        "S125"
+      ]
+    },
+    {
+      "n": 9,
+      "event": "BLOCK Palchan-Kothi",
+      "version": 10,
+      "snow_moved": 3,
+      "snow_ms": 36,
+      "rungs": 1,
+      "radius": 30,
+      "snow_uncovered": [
+        "S01",
+        "S02",
+        "S103",
+        "S119"
+      ],
+      "naive_moved": 4,
+      "naive_ms": 73,
+      "naive_uncovered": [
+        "S01",
+        "S02",
+        "S103",
+        "S119"
+      ]
+    },
+    {
+      "n": 10,
+      "event": "+S19 p3 lin @Manikaran",
+      "version": 11,
+      "snow_moved": 1,
+      "snow_ms": 85,
+      "rungs": 3,
+      "radius": 120,
+      "snow_uncovered": [
+        "S01",
+        "S02",
+        "S103",
+        "S119"
+      ],
+      "naive_moved": 5,
+      "naive_ms": 79,
+      "naive_uncovered": [
+        "S01",
+        "S02",
+        "S103",
+        "S119"
+      ]
+    }
+  ],
+  "totals": {
+    "events": 10,
+    "snowline_moved_total": 12,
+    "naive_moved_total": 48,
+    "snowline_moved_max": 3,
+    "naive_moved_max": 7,
+    "snowline_solve_ms_total": 845,
+    "violations": 0
+  }
+}

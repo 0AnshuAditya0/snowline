@@ -23,7 +23,8 @@ def resolve_with_ladder(store, event, radii=RADII):
         state, result, rung = resolve_once(prev, event, radius)
         last = i == len(radii) - 1
         solved = result["assignments"] is not None
-        missing = sorted(set(result["uncovered"]) & coverable_sites(state)) if solved else None
+        newly = set(result["uncovered"]) - set(prev["uncovered"]) if solved else set()
+        missing = sorted(newly & coverable_sites(state)) if solved else None
         rung["moved"] = len(result["moved"]) if solved else None
 
         if solved and not missing:

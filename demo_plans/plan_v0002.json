@@ -1,0 +1,595 @@
+{
+  "version": 2,
+  "parent": 1,
+  "created_at": "2026-12-20T16:33:50",
+  "event": {
+    "type": "new_outage",
+    "site": {
+      "id": "S13",
+      "node": 12,
+      "priority": 3,
+      "skill": "lineman",
+      "service_minutes": 60,
+      "status": "pending"
+    }
+  },
+  "state": {
+    "crews": [
+      {
+        "id": "C01",
+        "skill": "lineman",
+        "node": 0,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C02",
+        "skill": "lineman",
+        "node": 0,
+        "shift_minutes_left": 420
+      },
+      {
+        "id": "C03",
+        "skill": "lineman",
+        "node": 1,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C04",
+        "skill": "lineman",
+        "node": 2,
+        "shift_minutes_left": 360
+      },
+      {
+        "id": "C05",
+        "skill": "lineman",
+        "node": 3,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C06",
+        "skill": "lineman",
+        "node": 4,
+        "shift_minutes_left": 420
+      },
+      {
+        "id": "C07",
+        "skill": "lineman",
+        "node": 6,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C08",
+        "skill": "lineman",
+        "node": 6,
+        "shift_minutes_left": 300
+      },
+      {
+        "id": "C09",
+        "skill": "lineman",
+        "node": 8,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C10",
+        "skill": "lineman",
+        "node": 11,
+        "shift_minutes_left": 420
+      },
+      {
+        "id": "C11",
+        "skill": "lineman",
+        "node": 15,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C12",
+        "skill": "lineman",
+        "node": 16,
+        "shift_minutes_left": 360
+      },
+      {
+        "id": "C13",
+        "skill": "substation",
+        "node": 0,
+        "shift_minutes_left": 480
+      },
+      {
+        "id": "C14",
+        "skill": "substation",
+        "node": 6,
+        "shift_minutes_left": 420
+      },
+      {
+        "id": "C15",
+        "skill": "substation",
+        "node": 14,
+        "shift_minutes_left": 480
+      }
+    ],
+    "sites": [
+      {
+        "id": "S01",
+        "node": 9,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S02",
+        "node": 7,
+        "priority": 2,
+        "skill": "substation",
+        "service_minutes": 120,
+        "status": "pending"
+      },
+      {
+        "id": "S03",
+        "node": 4,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      },
+      {
+        "id": "S04",
+        "node": 3,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 75,
+        "status": "pending"
+      },
+      {
+        "id": "S05",
+        "node": 2,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      },
+      {
+        "id": "S06",
+        "node": 11,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S07",
+        "node": 12,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 45,
+        "status": "pending"
+      },
+      {
+        "id": "S08",
+        "node": 15,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      },
+      {
+        "id": "S09",
+        "node": 16,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S10",
+        "node": 1,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 45,
+        "status": "pending"
+      },
+      {
+        "id": "S11",
+        "node": 6,
+        "priority": 3,
+        "skill": "substation",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S12",
+        "node": 17,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      },
+      {
+        "id": "S101",
+        "node": 5,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 85,
+        "status": "pending"
+      },
+      {
+        "id": "S102",
+        "node": 19,
+        "priority": 2,
+        "skill": "substation",
+        "service_minutes": 45,
+        "status": "pending"
+      },
+      {
+        "id": "S103",
+        "node": 9,
+        "priority": 3,
+        "skill": "substation",
+        "service_minutes": 75,
+        "status": "pending"
+      },
+      {
+        "id": "S104",
+        "node": 19,
+        "priority": 2,
+        "skill": "substation",
+        "service_minutes": 95,
+        "status": "pending"
+      },
+      {
+        "id": "S105",
+        "node": 3,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      },
+      {
+        "id": "S106",
+        "node": 5,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 50,
+        "status": "pending"
+      },
+      {
+        "id": "S107",
+        "node": 18,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S108",
+        "node": 6,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 50,
+        "status": "pending"
+      },
+      {
+        "id": "S109",
+        "node": 19,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 75,
+        "status": "pending"
+      },
+      {
+        "id": "S110",
+        "node": 15,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 65,
+        "status": "pending"
+      },
+      {
+        "id": "S111",
+        "node": 5,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S112",
+        "node": 10,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 65,
+        "status": "pending"
+      },
+      {
+        "id": "S113",
+        "node": 1,
+        "priority": 2,
+        "skill": "substation",
+        "service_minutes": 70,
+        "status": "pending"
+      },
+      {
+        "id": "S114",
+        "node": 10,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 50,
+        "status": "pending"
+      },
+      {
+        "id": "S115",
+        "node": 17,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 70,
+        "status": "pending"
+      },
+      {
+        "id": "S116",
+        "node": 17,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 50,
+        "status": "pending"
+      },
+      {
+        "id": "S117",
+        "node": 12,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 45,
+        "status": "pending"
+      },
+      {
+        "id": "S118",
+        "node": 12,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 80,
+        "status": "pending"
+      },
+      {
+        "id": "S119",
+        "node": 9,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 80,
+        "status": "pending"
+      },
+      {
+        "id": "S120",
+        "node": 19,
+        "priority": 3,
+        "skill": "substation",
+        "service_minutes": 65,
+        "status": "pending"
+      },
+      {
+        "id": "S121",
+        "node": 6,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 80,
+        "status": "pending"
+      },
+      {
+        "id": "S122",
+        "node": 10,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 55,
+        "status": "pending"
+      },
+      {
+        "id": "S123",
+        "node": 16,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 70,
+        "status": "pending"
+      },
+      {
+        "id": "S124",
+        "node": 14,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 55,
+        "status": "pending"
+      },
+      {
+        "id": "S125",
+        "node": 6,
+        "priority": 1,
+        "skill": "substation",
+        "service_minutes": 55,
+        "status": "pending"
+      },
+      {
+        "id": "S126",
+        "node": 3,
+        "priority": 2,
+        "skill": "substation",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S127",
+        "node": 5,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 90,
+        "status": "pending"
+      },
+      {
+        "id": "S128",
+        "node": 0,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 95,
+        "status": "pending"
+      },
+      {
+        "id": "S129",
+        "node": 14,
+        "priority": 2,
+        "skill": "lineman",
+        "service_minutes": 80,
+        "status": "pending"
+      },
+      {
+        "id": "S130",
+        "node": 0,
+        "priority": 1,
+        "skill": "lineman",
+        "service_minutes": 80,
+        "status": "pending"
+      },
+      {
+        "id": "S13",
+        "node": 12,
+        "priority": 3,
+        "skill": "lineman",
+        "service_minutes": 60,
+        "status": "pending"
+      }
+    ],
+    "blocked_edges": []
+  },
+  "status": "OPTIMAL",
+  "assignments": {
+    "C01": [],
+    "C02": [
+      "S128",
+      "S130"
+    ],
+    "C03": [
+      "S10"
+    ],
+    "C04": [
+      "S05"
+    ],
+    "C05": [
+      "S04",
+      "S101",
+      "S105"
+    ],
+    "C06": [
+      "S03",
+      "S106",
+      "S111",
+      "S127"
+    ],
+    "C07": [
+      "S01"
+    ],
+    "C08": [
+      "S108",
+      "S109",
+      "S121"
+    ],
+    "C09": [
+      "S107",
+      "S112",
+      "S114",
+      "S119",
+      "S122"
+    ],
+    "C10": [
+      "S06",
+      "S07",
+      "S117",
+      "S118",
+      "S13"
+    ],
+    "C11": [
+      "S08",
+      "S12",
+      "S110",
+      "S115",
+      "S116",
+      "S124"
+    ],
+    "C12": [
+      "S09",
+      "S123",
+      "S129"
+    ],
+    "C13": [
+      "S102",
+      "S113",
+      "S126"
+    ],
+    "C14": [
+      "S11",
+      "S103",
+      "S104",
+      "S120",
+      "S125"
+    ],
+    "C15": [
+      "S02"
+    ]
+  },
+  "uncovered": [],
+  "metrics": {
+    "solve_ms": 20,
+    "moved_count": 1,
+    "travel_min": 762,
+    "objective": 1762.0
+  },
+  "ladder_log": [
+    {
+      "radius_min": 30,
+      "freed_crews": 1,
+      "freed_ids": [
+        "C10"
+      ],
+      "status": "OPTIMAL",
+      "solve_ms": 20,
+      "uncovered": [],
+      "moved": 1,
+      "accepted": true,
+      "verdict": "all coverable sites covered"
+    }
+  ],
+  "diff": {
+    "moved": [
+      {
+        "crew": "C10",
+        "before": [
+          "S06",
+          "S07",
+          "S117",
+          "S118"
+        ],
+        "after": [
+          "S06",
+          "S07",
+          "S117",
+          "S118",
+          "S13"
+        ],
+        "reasons": [
+          "takes new outage S13"
+        ]
+      }
+    ],
+    "stayed": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+    ],
+    "newly_uncovered": [],
+    "newly_covered": []
+  }
+}
