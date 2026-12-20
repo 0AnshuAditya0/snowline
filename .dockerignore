@@ -1,0 +1,6 @@
+.venv
+.git
+plans
+demo_plans
+tests
+__pycache__
