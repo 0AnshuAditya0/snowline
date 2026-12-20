@@ -1,0 +1,6 @@
+ortools
+fastapi
+uvicorn
+mangum
+boto3
+pytest
