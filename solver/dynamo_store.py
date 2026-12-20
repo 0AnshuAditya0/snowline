@@ -14,8 +14,9 @@ TABLE = os.environ.get("SNOWLINE_TABLE", "snowline-plans")
 
 def _resource():
     kw = {"region_name": os.environ.get("AWS_REGION", "ap-south-1")}
-    if os.environ.get("AWS_ENDPOINT_URL"):
-        kw["endpoint_url"] = os.environ["AWS_ENDPOINT_URL"]
+    ep = os.environ.get("SNOWLINE_DDB_ENDPOINT") or os.environ.get("AWS_ENDPOINT_URL")
+    if ep:
+        kw["endpoint_url"] = ep
     return boto3.resource("dynamodb", **kw)
 
 
