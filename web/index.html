@@ -82,6 +82,8 @@
   <div id="diff"></div>
   <h3>History (click to inspect)</h3>
   <div id="hist" class="row"></div>
+  <h3>Snowline vs naive (saved storm run)</h3>
+  <div id="cmp" class="sub">loading...</div>
   <div class="legend">Crews: blue lineman, purple substation, amber = moved this version.
     Sites: number = priority, green covered, red uncovered, yellow ring = newest outage.
     Red dashed roads are snow-blocked. Synthetic data.</div>
@@ -286,6 +288,20 @@ function renderPanel(rec) {
   $("diff").innerHTML = h;
 }
 
+async function loadCompare() {
+  try {
+    const rep = await api("/storm_report.json");
+    const max = Math.max(...rep.rows.map(r => Math.max(r.snow_moved, r.naive_moved)), 1);
+    const bar = (v, c) => `<div style="flex:1"><div style="background:${c};height:7px;border-radius:3px;width:${Math.max(3, v / max * 100)}%"></div></div><small>${v}</small>`;
+    $("cmp").innerHTML = rep.rows.map(r =>
+      `<div style="margin-bottom:6px"><small>${r.n}. ${esc(r.event)}</small>` +
+      `<div style="display:flex;gap:6px;align-items:center">${bar(r.snow_moved, "#38bdf8")}</div>` +
+      `<div style="display:flex;gap:6px;align-items:center">${bar(r.naive_moved, "#f87171")}</div></div>`).join("") +
+      `<div class="sub"><b style="color:#38bdf8">Snowline ${rep.totals.snowline_moved_total}</b> vs ` +
+      `<b style="color:#f87171">naive ${rep.totals.naive_moved_total}</b> crews moved over ${rep.totals.events} events (saved run, not live).</div>`;
+  } catch (e) { $("cmp").textContent = "Run: python -m sim.storm --heavy 30 --out demo_plans"; }
+}
+
 $("bNew").onclick = newSession;
 $("bStorm").onclick = runStorm;
 $("bOutage").onclick = () => { if (!busy) setMode("outage"); };
@@ -297,6 +313,7 @@ $("bBlock").onclick = () => { if (!busy) setMode("block"); };
     roads.nodes.forEach(n => nodeById[n.id] = n);
     map.fitBounds(roads.nodes.map(n => [n.lat, n.lon]), {padding: [30, 30]});
     await newSession();
+    loadCompare();
   } catch (e) { status("Cannot reach API: " + e.message, true); }
 })();
 </script>
