@@ -10,8 +10,6 @@ from solver.graph import load_roads, travel_matrix
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
-# Lexicographic-style weights: leaving a site uncovered dwarfs moving a crew,
-# which dwarfs travel time. (priority 3=medical, 2=residential, 1=commercial)
 UNCOVERED_W = {3: 9_000_000, 2: 4_000_000, 1: 1_000_000}
 MOVED_W = 1_000
 
@@ -39,7 +37,7 @@ def build_costs(crews, sites, travel):
     return cost
 
 
-def solve(crews, sites, travel, prev=None, time_limit_s=10.0):
+def solve(crews, sites, travel, prev=None, frozen=None, time_limit_s=10.0):
     """prev: {crew_id: [site_id,...]} previous plan, or None for initial solve."""
     cost = build_costs(crews, sites, travel)
     m = cp_model.CpModel()
@@ -59,6 +57,20 @@ def solve(crews, sites, travel, prev=None, time_limit_s=10.0):
                  for s in sites if (c["id"], s["id"]) in a]
         if terms:
             m.Add(sum(terms) <= c["shift_minutes_left"])
+
+    # frozen crews: assignment fixed to previous plan (the minimal-perturbation guarantee)
+    if frozen:
+        assert prev is not None, "frozen requires prev"
+        for c in crews:
+            if c["id"] not in frozen:
+                continue
+            keep = set(prev.get(c["id"], []))
+            for s in sites:
+                k = (c["id"], s["id"])
+                if k in a:
+                    m.Add(a[k] == (1 if s["id"] in keep else 0))
+                elif s["id"] in keep:
+                    raise ValueError(f"frozen crew {c['id']} holds infeasible site {s['id']}")
 
     obj = [UNCOVERED_W[s["priority"]] * unc[s["id"]] for s in sites]
     obj += [cost[k][0] * a[k] for k in a]  # travel minutes
