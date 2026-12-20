@@ -53,11 +53,19 @@ Event = Annotated[Union[NewOutage, RoadBlocked], Field(discriminator="type")]
 class NewSession(BaseModel):
     heavy: int = Field(30, ge=0, le=40)  # extra pre-existing sites (loaded district)
 
+def make_store(sid):
+    if os.environ.get("SNOWLINE_STORE") == "dynamo":
+        from solver.dynamo_store import DynamoPlanStore
+        return DynamoPlanStore(sid)
+    return LocalPlanStore(SESSIONS_DIR / sid)
 
 def get_store(sid):
-    if not SID_RE.match(sid) or not (SESSIONS_DIR / sid).is_dir():
+    if not SID_RE.match(sid):
         raise HTTPException(404, "unknown session")
-    return LocalPlanStore(SESSIONS_DIR / sid)
+    store = make_store(sid)
+    if not store.versions():
+        raise HTTPException(404, "unknown session")
+    return store
 
 
 def summary(rec):
@@ -103,7 +111,10 @@ def roads():
 @app.post("/sessions")
 def create_session(body: NewSession = NewSession()):
     sid = uuid.uuid4().hex[:8]
-    store = LocalPlanStore(SESSIONS_DIR / sid)
+    if os.environ.get("SNOWLINE_STORE") == "dynamo":
+        from solver.dynamo_store import ensure_table
+        ensure_table()
+    store = make_store(sid)
     with LOCK:
         rec = initial_plan(store, heavy_sites(body.heavy) if body.heavy else ())
     return {"session": sid, "plan": rec}
