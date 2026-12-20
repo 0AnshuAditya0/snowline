@@ -233,21 +233,25 @@ function renderMap(rec) {
   }));
 
   const icon = (html, dx, dy) => L.divIcon({html, className: "", iconSize: [22, 22], iconAnchor: [11 - dx, 11 - dy]});
-  const spread = (list, f) => {
+    const spread = (list, f) => {
     const byNode = {};
     list.forEach(x => (byNode[x.node] = byNode[x.node] || []).push(x));
-    Object.values(byNode).forEach(g => g.forEach((x, i) => f(x, (i - (g.length - 1) / 2) * 25)));
+    Object.values(byNode).forEach(g => g.forEach((x, i) => {
+      const per = 4, row = Math.floor(i / per), col = i % per;
+      const inRow = Math.min(per, g.length - row * per);
+      f(x, (col - (inRow - 1) / 2) * 25, row * 25);
+    }));
   };
   const newId = rec.event && rec.event.site ? rec.event.site.id : null;
-  spread(rec.state.sites, (s, dx) => {
+    spread(rec.state.sites, (s, dx, dr) => {
     const unc = !owner[s.id];
-    L.marker(ll(s.node), {icon: icon(`<div class="site ${unc ? "unc" : "cov"} ${s.id === newId ? "new" : ""}">${s.priority}</div>`, dx, -17)})
+        L.marker(ll(s.node), {icon: icon(`<div class="site ${unc ? "unc" : "cov"} ${s.id === newId ? "new" : ""}">${s.priority}</div>`, dx, -17 - dr)})
       .bindTooltip(`${s.id} p${s.priority} ${s.skill}, ${s.service_minutes} min: ${unc ? "UNCOVERED" : "crew " + owner[s.id]}`)
       .addTo(gItems);
   });
-  spread(rec.state.crews, (c, dx) => {
+    spread(rec.state.crews, (c, dx, dr) => {
     const mv = movedSet.has(c.id);
-    L.marker(ll(c.node), {icon: icon(`<div class="crew ${c.skill === "substation" ? "sub" : ""} ${mv ? "moved" : ""}">${c.id.slice(1)}</div>`, dx, 17)})
+        L.marker(ll(c.node), {icon: icon(`<div class="crew ${c.skill === "substation" ? "sub" : ""} ${mv ? "moved" : ""}">${c.id.slice(1)}</div>`, dx, 17 + dr)})
       .bindTooltip(`${c.id} ${c.skill}, ${c.shift_minutes_left} min shift left<br>sites: ${rec.assignments[c.id].join(", ") || "none"}`)
       .addTo(gItems);
   });
