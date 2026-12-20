@@ -8,8 +8,9 @@ from solver.model import build_costs, load_state, solve
 from solver.plans import commit_plan
 
 
-def initial_plan(store):
+def initial_plan(store, extra_sites=()):
     crews, sites = load_state()
+    sites = sites + list(extra_sites)
     state = {"crews": crews, "sites": sites, "blocked_edges": []}
     travel = travel_matrix(load_roads())
     return commit_plan(store, {"type": "initial"}, state, solve(crews, sites, travel))

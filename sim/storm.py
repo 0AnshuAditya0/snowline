@@ -4,6 +4,7 @@ Usage: python -m sim.storm [--out demo_plans]"""
 import argparse
 import json
 import tempfile
+import random
 from pathlib import Path
 
 from solver.graph import load_roads, travel_matrix
@@ -54,11 +55,26 @@ def naive_step(state, prev_assign, event):
              if set(ss) != set(prev_assign.get(c, []))]
     return state, res, moved
 
+def heavy_sites(n, seed=7):
+    """Extra pre-existing work so shift budgets bind. Deterministic.
+    60% of it clusters around Manali, where few crews are based."""
+    rng = random.Random(seed)
+    cluster = [3, 4, 5, 6, 7, 8, 9, 10, 18, 19]
+    rest = [0, 1, 2, 11, 12, 13, 14, 15, 16, 17]
+    out = []
+    for i in range(n):
+        node = rng.choice(cluster if rng.random() < 0.6 else rest)
+        skill = "substation" if rng.random() < 0.15 else "lineman"
+        pri = rng.choices([3, 2, 1], weights=[20, 45, 35])[0]
+        out.append({"id": f"S{101 + i}", "node": node, "priority": pri, "skill": skill,
+                    "service_minutes": rng.randrange(45, 105, 5), "status": "pending"})
+    return out
 
-def run_storm(store, events=STORM, verbose=True):
+
+def run_storm(store, events=STORM, verbose=True, extra_sites=()):
     roads = load_roads()
     names = {n["id"]: n["name"] for n in roads["nodes"]}
-    rec = initial_plan(store)
+    rec = initial_plan(store, extra_sites)
     n_state, n_assign = rec["state"], rec["assignments"]
     rows, violations = [], 0
 
@@ -116,14 +132,16 @@ def run_storm(store, events=STORM, verbose=True):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="keep plan versions + report in this directory")
+    ap.add_argument("--heavy", type=int, default=0, help="extra pre-existing sites")
     args = ap.parse_args()
+    extra = heavy_sites(args.heavy) if args.heavy else ()
     if args.out:
         out = Path(args.out)
         if out.exists() and any(out.glob("plan_v*.json")):
             raise SystemExit(f"{out} already has plans (plans are immutable); pick a new dir")
-        report = run_storm(LocalPlanStore(out))
+        report = run_storm(LocalPlanStore(out), extra_sites=extra)
         (out / "storm_report.json").write_text(json.dumps(report, indent=2))
         print(f"\nsaved plan versions + storm_report.json to {out}/")
     else:
         with tempfile.TemporaryDirectory() as d:
-            run_storm(LocalPlanStore(d))
+            run_storm(LocalPlanStore(d), extra_sites=extra)
