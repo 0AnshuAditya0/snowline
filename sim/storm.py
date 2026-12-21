@@ -24,18 +24,17 @@ def block(a, b):
     return {"type": "road_blocked", "edge": [a, b]}
 
 
-# synthetic storm: outages and snow-blocked roads arriving over the evening
 STORM = [
-    outage(13, 12, 3, "lineman", 60),     # Kasol, medical load
-    block(1, 11),                          # Bhuntar-Jari road closes
-    outage(14, 12, 3, "substation", 90),   # Kasol substation: skill-starved area
-    outage(15, 4, 2, "lineman", 75),       # Naggar
-    block(5, 7),                           # Patlikuhl-Burua closes: north is cut off
-    outage(16, 10, 3, "lineman", 60),      # Solang, medical load
-    outage(17, 14, 2, "lineman", 60),      # Banjar
-    outage(18, 18, 1, "lineman", 45),      # Sethan
-    block(8, 9),                           # Palchan-Kothi closes: Kothi isolated
-    outage(19, 13, 3, "lineman", 60),      # Manikaran
+    outage(13, 12, 3, "lineman", 60),
+    block(1, 11),
+    outage(14, 12, 3, "substation", 90),
+    outage(15, 4, 2, "lineman", 75),
+    block(5, 7),
+    outage(16, 10, 3, "lineman", 60),
+    outage(17, 14, 2, "lineman", 60),
+    outage(18, 18, 1, "lineman", 45),
+    block(8, 9),
+    outage(19, 13, 3, "lineman", 60),
 ]
 
 
